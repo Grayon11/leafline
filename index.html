@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111110">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LEAFLINE">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>LEAFLINE</title>
 <meta name="claude:search" content="LEAFLINE is a sleek, fashion-editorial membership app for a fictional tea house. Members earn points and drink stamps, climb Green, Silver, Gold and Black tiers, keep a daily check-in streak, play mini games (spin wheel, scratch card, a falling-pearl catch game, a memory match and a rising-multiplier cash-out game called Leaf rise) and redeem rewards for QR vouchers. Off-white and black with an acid lime accent and studio product photography, switchable between Chinese and English, like a premium loyalty or rewards app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -847,6 +855,9 @@ route();renderAll();
 $('#tip').textContent=N(TIPS[5]);
 setTimeout(()=>{$('#tip').textContent=S.lastCheck===today()?N(pick(TIPS)):(L?'今天的签到奖励还没领哦。':'Your daily check-in is waiting.')},1200);
 }
+</script>
+<script>
+if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window.self){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
 </body>
 </html>
